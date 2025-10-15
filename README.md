@@ -1,6 +1,23 @@
 # Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Testing for NODE-7019.
+
+To test:
+
+1. Setup RN, Expo and this app (see getting started below).
+2. Launch the app in iOS (`npm run ios`).
+3. look for test output in the vscode console.  example output:
+
+```
+ LOG  exercising btoa: base64 encoding...
+ LOG  base64 encoding: aPALjXphVMIVe1zh
+ LOG  exercising btoa: base64 encoding...done
+ LOG  exercising atob: base64 decoding...
+ LOG  decoded oid:  ObjectId
+ LOG  exercising atob: base64 decoding...done
+ LOG  exercising TextEncoder.encode()...
+ LOG  exercising TextEncoder.encode()...done.
+```
 
 ## Get started
 
