@@ -5,12 +5,27 @@ import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { ObjectId, serialize } from 'bson';
 import { Link } from 'expo-router';
 
 export default function HomeScreen() {
+  console.log('exercising btoa: base64 encoding...')
+  const oid = new ObjectId().toString('base64');
+  console.log(`base64 encoding: ${oid}`);
+  console.log('exercising btoa: base64 encoding...done')
+
+  console.log('exercising atob: base64 decoding...');
+  const oid2 = ObjectId.createFromBase64(oid);
+  console.log("decoded oid: ", oid2.constructor.name);
+  console.log('exercising atob: base64 decoding...done');
+
+  console.log("exercising TextEncoder.encode()...");
+  serialize({ a: 1 });
+  console.log("exercising TextEncoder.encode()...done.");
+
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+      headerBackgroundColor={{ light: '#0fb51aff', dark: '#1D3D47' }}
       headerImage={
         <Image
           source={require('@/assets/images/partial-react-logo.png')}
@@ -18,10 +33,10 @@ export default function HomeScreen() {
         />
       }>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
+        <ThemedText type="title">{oid}</ThemedText>
         <HelloWave />
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
+      <ThemedView style={styles.stepContainer}>j
         <ThemedText type="subtitle">Step 1: Try it</ThemedText>
         <ThemedText>
           Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
